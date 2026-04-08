@@ -1,0 +1,84 @@
+.emotion-indicator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emotion-indicator__glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50px;
+  filter: blur(16px);
+  opacity: 0.4;
+  transition: background 0.6s ease;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.emotion-indicator__badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1.5px solid;
+  backdrop-filter: blur(12px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.emotion-indicator__emoji {
+  font-size: 1.2rem;
+  display: inline-block;
+  animation: emoji-bounce 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.emotion-indicator__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.5s ease;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes emoji-bounce {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  60% {
+    transform: scale(1.3) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .emotion-indicator__badge {
+    padding: 6px 14px;
+    gap: 6px;
+  }
+
+  .emotion-indicator__emoji {
+    font-size: 1rem;
+  }
+
+  .emotion-indicator__label {
+    font-size: 0.65rem;
+  }
+}
