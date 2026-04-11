@@ -1,3 +1,5 @@
+import { getToken } from './auth';
+
 const BACKEND_URL = 'http://localhost:5000';
 
 // Generate a unique session ID once per browser session
@@ -20,7 +22,10 @@ export async function saveConversation(messages) {
   try {
     await fetch(`${BACKEND_URL}/api/conversation`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getToken()}`
+      },
       body: JSON.stringify({
         sessionId: getSessionId(),
         messages   // your full messages array from React state
@@ -34,7 +39,11 @@ export async function saveConversation(messages) {
 // Fetch all conversation histories
 export async function getAllConversations() {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/conversations`);
+    const res = await fetch(`${BACKEND_URL}/api/conversations`, {
+      headers: {
+        'Authorization': `Bearer ${getToken()}`
+      }
+    });
     if (!res.ok) throw new Error('Network response was not ok');
     return await res.json();
   } catch (error) {

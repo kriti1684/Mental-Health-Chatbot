@@ -3,6 +3,8 @@ import ChatWindow from './components/ChatWindow';
 import InputBar from './components/InputBar';
 import { sendMessage, generateMentalReport } from './services/openai';
 import { saveConversation, getSessionId, setSessionId } from './services/db';
+import { getUser, logout } from './services/auth';
+import AuthScreen from './components/AuthScreen';
 import ReportModal from './components/ReportModal';
 import HistoryModal from './components/HistoryModal';
 import EmotionIndicator from './components/EmotionIndicator';
@@ -16,6 +18,8 @@ const GREETING = {
 };
 
 export default function App() {
+  const [user, setUser] = useState(() => getUser());
+  
   const [messages, setMessages] = useState([GREETING]);
   const [conversationHistory, setConversationHistory] = useState([]);
   const [currentEmotion, setCurrentEmotion] = useState(null);
@@ -143,6 +147,24 @@ export default function App() {
     [conversationHistory]
   );
 
+  const handleLogout = () => {
+    logout();
+    setUser(null);
+    setMessages([GREETING]);
+    setConversationHistory([]);
+  };
+
+  if (!user) {
+    return (
+      <div className="app">
+        <div className="app__bg-orb app__bg-orb--1" />
+        <div className="app__bg-orb app__bg-orb--2" />
+        <div className="app__bg-orb app__bg-orb--3" />
+        <AuthScreen onAuthSuccess={setUser} />
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       {/* Ambient background orbs */}
@@ -168,6 +190,9 @@ export default function App() {
             </button>
             <button className="gen-report-btn" onClick={handleGenerateReport}>
               Generate Report
+            </button>
+            <button className="gen-report-btn" onClick={handleLogout} style={{background: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#fca5a5'}}>
+              Logout
             </button>
             <EmotionIndicator currentEmotion={currentEmotion} />
           </div>
